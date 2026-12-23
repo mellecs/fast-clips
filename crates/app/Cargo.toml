@@ -1,0 +1,16 @@
+[package]
+name = "fast-clip"
+description = "Clips de videojuegos con los últimos segundos de partida"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+clap = { version = "4", features = ["derive"] }
+fast-clip-core.workspace = true
+fast-clip-platform.workspace = true
+fast-clip-server.workspace = true
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"

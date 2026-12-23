@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="{{lang}}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>{{title}} · fastclips</title><link rel="icon" href="/icon.png">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-content:center;gap:16px;padding:20px;box-sizing:border-box;background:#0e0e11;color:#f1f0f4;font:15px/1.4 Inter,"Adwaita Sans",Cantarell,"Segoe UI",system-ui,sans-serif}
+video{width:min(100%,calc((100vh - 130px)*16/9),1400px);aspect-ratio:16/9;border-radius:24px;border:1px solid rgba(255,255,255,.08);background:#000}
+div{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 6px}
+h1{font-size:20px;font-weight:600;letter-spacing:-.02em;margin:0;overflow-wrap:anywhere}p{margin:2px 0 0;color:#9b99a5}
+a{flex:none;padding:10px 20px;border-radius:99px;background:#f93814;color:#1c0500;font-weight:550;text-decoration:none}
+a:focus-visible{outline:2px solid #f1f0f4;outline-offset:2px}
+</style></head><body>
+<video src="/v/{{token}}/clip.mp4" controls autoplay playsinline></video>
+<div><header><h1>{{title}}</h1><p>{{game}}</p></header><a href="/v/{{token}}/clip.mp4?download=1">{{download}}</a></div>
+</body></html>

@@ -1,0 +1,19 @@
+[workspace]
+resolver = "3"
+members = ["crates/core", "crates/platform", "crates/server", "crates/window", "crates/app"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+
+[workspace.dependencies]
+anyhow = "1"
+fast-clip-core = { path = "crates/core" }
+fast-clip-platform = { path = "crates/platform" }
+fast-clip-server = { path = "crates/server" }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "debuginfo"

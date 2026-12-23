@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=fastclips
+Comment=Guarda los últimos segundos de tus partidas
+Comment[en]=Save the last seconds of your games
+Exec=fast-clip
+Icon=fastclips
+Terminal=false
+Categories=AudioVideo;Recorder;
+Keywords=clips;grabar;pantalla;juegos;record;screen;replay;
+StartupWMClass=fast-clip-window

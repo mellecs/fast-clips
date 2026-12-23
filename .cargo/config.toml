@@ -1,0 +1,7 @@
+# Sin depender de vcruntime140.dll, que puede faltar en un Windows recién instalado.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
+
+# Para compilar en Windows sin instalar NASM; en Linux no cambia nada.
+[env]
+AWS_LC_SYS_PREBUILT_NASM = "1"
