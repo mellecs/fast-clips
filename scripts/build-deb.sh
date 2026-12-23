@@ -3,7 +3,14 @@
 # Sirve en la misma versión de Debian donde se crea, o en una posterior.
 set -eu
 cd "$(dirname "$0")/.."
-cargo build --release
+
+# Sin esto, los programas llevarían dentro la ruta de la carpeta personal de quien compila.
+# Va en su propia carpeta para no obligar a recompilar todo al volver a "cargo build".
+cargo_home=${CARGO_HOME:-$HOME/.cargo}
+export RUSTFLAGS="--remap-path-prefix=$HOME=/home --remap-path-prefix=$cargo_home=/cargo --remap-path-prefix=$PWD=/fastclips"
+export CFLAGS="-ffile-prefix-map=$HOME=/home -ffile-prefix-map=$cargo_home=/cargo -ffile-prefix-map=$PWD=/fastclips"
+export CARGO_TARGET_DIR="$PWD/target/deb"
+cargo build --release --locked
 
 version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
 arch=$(dpkg --print-architecture)
@@ -12,7 +19,7 @@ trap 'rm -rf "$work"' EXIT
 root=$work/root
 
 # Los dos programas van juntos: uno busca al otro en su misma carpeta.
-install -Dm755 -s -t "$root/usr/bin" target/release/fast-clip target/release/fast-clip-window
+install -Dm755 -s -t "$root/usr/bin" target/deb/release/fast-clip target/deb/release/fast-clip-window
 install -Dm644 -t "$root/usr/share/applications" installer/fastclips.desktop
 install -Dm644 assets/icon.png "$root/usr/share/icons/hicolor/256x256/apps/fastclips.png"
 install -Dm644 -t "$root/usr/share/doc/fastclips" README.md
